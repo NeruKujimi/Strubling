@@ -5,7 +5,7 @@ import { cachePath, cdn, folders, mapFiles, readIndex } from './sounds.mjs';
 
 function localEditor() {
   return {
-    name: 'coding-music-defaults',
+    name: 'strubling-defaults',
     enforce: 'pre',
     transform(code, id) {
       const file = id.replaceAll('\\', '/');
@@ -26,7 +26,7 @@ function localEditor() {
 // calls, the synth engine and the upstream checkout keep their normal behavior.
 function localBanks() {
   return {
-    name: 'coding-music-local-banks',
+    name: 'strubling-local-banks',
     enforce: 'pre',
     transform(code, id) {
       if (!id.replaceAll('\\', '/').endsWith('/src/repl/prebake.mjs')) return null;
@@ -60,7 +60,7 @@ export default {
   vite: {
     ...upstream.vite,
     // Building while the editor is open must not invalidate its optimized dependencies.
-    cacheDir: 'node_modules/.vite-codingmusic-' + (process.env.CODINGMUSIC_MODE || 'dev'),
+    cacheDir: 'node_modules/.vite-strubling-' + (process.env.STRUBLING_MODE || 'dev'),
     optimizeDeps: {
       ...upstream.vite.optimizeDeps,
       include: [...(upstream.vite.optimizeDeps?.include ?? []), '@heroicons/react/24/outline/MagnifyingGlassIcon'],
@@ -70,7 +70,7 @@ export default {
       ...upstream.vite.plugins,
       localEditor(),
       localBanks(),
-      process.env.CODINGMUSIC_LANG !== 'en' && chinese(),
+      (process.env.STRUBLING_LANG ?? process.env.CODINGMUSIC_LANG) !== 'en' && chinese(),
     ],
   },
 };

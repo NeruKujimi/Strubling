@@ -19,7 +19,7 @@ export const outputDir = resolve(root, '../dist/ide');
 // Resolve the local overlay against the website's existing pnpm workspace.
 function workspace() {
   return {
-    name: 'codingmusic-workspace',
+    name: 'strubling-workspace',
     enforce: 'pre',
     resolveId(name, importer) {
       if (!importer || !importer.startsWith(vite.normalizePath(root) + '/')) return;
@@ -46,7 +46,7 @@ function banks() {
     return './' + media.get(file);
   }
   return {
-    name: 'codingmusic-portable-banks',
+    name: 'strubling-portable-banks',
     enforce: 'pre',
     transform(code, id) {
       if (!id.endsWith('/website/src/repl/prebake.mjs')) return;
@@ -129,7 +129,7 @@ export async function serve(port) {
       host: '127.0.0.1',
       strictPort: true,
       headers: {
-        'X-CodingMusic': 'ide',
+        'X-Strubling': 'ide',
         'Cross-Origin-Opener-Policy': 'same-origin',
         'Cross-Origin-Embedder-Policy': 'credentialless',
         'Cache-Control': 'no-cache',

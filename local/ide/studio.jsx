@@ -33,7 +33,7 @@ function Header({ studio: s }) {
     <header className="toolbar">
       <div className="brand">
         <CommandLineIcon />
-        <strong>CodingMusic</strong>
+        <strong>Strubling</strong>
       </div>
       <div className="left-tools">
         <Icon

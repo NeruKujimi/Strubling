@@ -67,7 +67,7 @@ export const integration = {
   initDough: ['预先初始化 Dough 音频引擎，可用 await 等待加载完成。'],
   dough: ['使用 Dough 音频引擎播放片段。'],
   pianoroll: [
-    '用滚动的钢琴卷帘图查看音符的音高、起点和时长。在 CodingMusic IDE 中，.pianoroll() 显示在「可视化」面板，._pianoroll() 显示在代码下方。',
+    '用滚动的钢琴卷帘图查看音符的音高、起点和时长。在 Strubling IDE 中，.pianoroll() 显示在「可视化」面板，._pianoroll() 显示在代码下方。',
     '卷帘图显示选项',
     '同时显示的周期数',
     '播放指针在时间轴上的位置',

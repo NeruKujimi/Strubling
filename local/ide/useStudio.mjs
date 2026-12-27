@@ -207,7 +207,7 @@ export function useStudio() {
     setLevel(data.level);
   }, [data.level]);
   useEffect(() => {
-    document.title = file.name ? file.name + ' · CodingMusic' : 'CodingMusic';
+    document.title = file.name ? file.name + ' · Strubling' : 'Strubling';
   }, [file.name]);
   useEffect(() => {
     const save = () => setSaved(persist(current.current));

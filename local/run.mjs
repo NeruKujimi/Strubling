@@ -56,7 +56,7 @@ function listenForStop(instance) {
 }
 
 function openBrowser() {
-  console.log('CodingMusic  ' + url);
+  console.log('Strubling  ' + url);
   if (!process.argv.includes('--open')) return;
   const app = { win32: 'explorer.exe', darwin: 'open' }[process.platform] || 'xdg-open';
   const browser = spawn(app, [url], { detached: true, stdio: 'ignore', windowsHide: true });
@@ -79,7 +79,7 @@ async function start() {
       signal: AbortSignal.timeout(2500),
     }).catch(() => null);
     if (existing) {
-      if (existing.headers.get('X-CodingMusic') !== command) {
+      if ((existing.headers.get('X-Strubling') ?? existing.headers.get('X-CodingMusic')) !== command) {
         throw new Error('Port ' + port + ' is occupied by another service.');
       }
       openBrowser();
@@ -118,11 +118,11 @@ async function start() {
   process.chdir(site);
   process.env.ASTRO_TELEMETRY_DISABLED = '1';
   process.env.ASTRO_DISABLE_UPDATE_CHECK = 'true';
-  process.env.CODINGMUSIC_MODE = command;
+  process.env.STRUBLING_MODE = command;
   process.env.STRUDEL_SITE = url;
   process.env.STRUDEL_BASE = '/';
   const astro = await import(pathToFileURL(requireSite.resolve('astro')));
-  const server = { host: '127.0.0.1', port, headers: { 'X-CodingMusic': command } };
+  const server = { host: '127.0.0.1', port, headers: { 'X-Strubling': command } };
   const instance = await astro[command]({ configFile: '../local/astro.config.mjs', server });
   if (command !== 'build') {
     listenForStop(instance);

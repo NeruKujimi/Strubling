@@ -1,12 +1,12 @@
-# CodingMusic 本地使用与改造指南
+# Strubling 本地使用与改造指南
 
-项目目录是 `G:\CodingMusic`。这里保留了 Strudel 的完整上游源码和 Git 历史。本机的启动、默认设置、采样映射与测试集中在 [local](local/) 目录。
+Strubling 的本机目录仍为 `G:\CodingMusic`。改名后沿用原来的浏览器存储，使用相同的浏览器、主机名和端口即可访问已有作品和采样。这里保留了 Strudel 的完整上游源码和 Git 历史。本机的启动、默认设置、采样映射与测试集中在 [local](local/) 目录。
 
 ## 选择入口
 
 | 入口 | 启动脚本 | 适合做什么 |
 | --- | --- | --- |
-| [CodingMusic IDE](http://127.0.0.1:4322/) | [start-ide.cmd](start-ide.cmd) | 在多文件工作区编写、运行和调试 Strudel 代码 |
+| [Strubling IDE](http://127.0.0.1:4322/) | [start-ide.cmd](start-ide.cmd) | 在多文件工作区编写、运行和调试 Strudel 代码 |
 | [原版中文站](http://127.0.0.1:4321/) | [start.cmd](start.cmd) | 阅读互动教程、试听音色、管理原版作品集和导出 WAV |
 
 双击相应脚本，等浏览器打开后保留命令行窗口。两个服务可以同时运行，再次双击会沿用已经运行的服务。双击 [stop.cmd](stop.cmd) 可以关闭本目录启动的 IDE、原版中文站和静态预览服务。关闭标签页只会关闭页面。服务仅监听本机回环地址。
@@ -72,11 +72,11 @@
 ```powershell
 # 切到英文，保留本地采样和设置
 node local/run.mjs stop dev
-$env:CODINGMUSIC_LANG = 'en'
+$env:STRUBLING_LANG = 'en'
 node local/run.mjs dev --open
 
 # 在上述终端按 Ctrl+C 退出后，恢复中文
-Remove-Item Env:CODINGMUSIC_LANG -ErrorAction SilentlyContinue
+Remove-Item Env:STRUBLING_LANG -ErrorAction SilentlyContinue
 node local/run.mjs dev --open
 ```
 
@@ -84,7 +84,7 @@ node local/run.mjs dev --open
 
 ## 从哪里开始改
 
-### CodingMusic IDE
+### Strubling IDE
 
 界面源码独立放在 [local/ide](local/ide/)。修改后在项目根目录运行 `node local/ide/build.mjs`，等构建结束再刷新 4322 页面。正在运行的服务可以继续使用。
 

@@ -55,14 +55,14 @@ const completionModule = fileURLToPath(new URL('../completion.mjs', import.meta.
 
 export function chinese() {
   return {
-    name: 'coding-music-zh-cn',
+    name: 'strubling-zh-cn',
     enforce: 'pre',
     resolveId(id) {
-      if (id === 'virtual:codingmusic-search') return '\0' + id;
+      if (id === 'virtual:strubling-search') return '\0' + id;
       return null;
     },
     load(id) {
-      if (id === '\0virtual:codingmusic-search') {
+      if (id === '\0virtual:strubling-search') {
         return 'export default ' + JSON.stringify(searchIndex((path) => this.addWatchFile(path)));
       }
       const file = sourcePath(id);

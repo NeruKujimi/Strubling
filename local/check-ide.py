@@ -1,4 +1,4 @@
-"""Run the CodingMusic IDE with external networking disabled in a fresh browser profile."""
+"""Run the Strubling IDE with external networking disabled in a fresh browser profile."""
 import argparse
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -13,7 +13,7 @@ parser.add_argument('--url', default='http://127.0.0.1:4322/')
 parser.add_argument('--engine', default='chromium', choices=['chromium', 'webkit', 'firefox'])
 parser.add_argument('--smoke', action='store_true')
 parser.add_argument('--editor-only', action='store_true', help='Check editing in browsers without Web Audio')
-parser.add_argument('--toy-dir', type=Path, help='Serve a local build from /toy/codingmusic/ without custom headers')
+parser.add_argument('--toy-dir', type=Path, help='Serve a local build from /toy/strubling/ without custom headers')
 args = parser.parse_args()
 out = Path(__file__).parent / 'checks'
 out.mkdir(exist_ok=True)
@@ -23,9 +23,9 @@ prefix = 'ide-' if args.engine == 'chromium' else 'ide-' + args.engine + '-'
 class ToyServer(SimpleHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
-        if not path.startswith('/toy/codingmusic/'):
+        if not path.startswith('/toy/strubling/'):
             return self.send_error(404)
-        self.path = self.path.removeprefix('/toy/codingmusic')
+        self.path = self.path.removeprefix('/toy/strubling')
         return super().do_GET()
 
     def log_message(self, *args):
@@ -37,7 +37,7 @@ if args.toy_dir:
         parser.error('Missing index.html under --toy-dir')
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(ToyServer, directory=str(args.toy_dir.resolve())))
     Thread(target=server.serve_forever, daemon=True).start()
-    args.url = f'http://127.0.0.1:{server.server_port}/toy/codingmusic/index.html'
+    args.url = f'http://127.0.0.1:{server.server_port}/toy/strubling/index.html'
     prefix += 'toy-'
 origin = urlsplit(args.url)
 errors, blocked, failed, samples = [], [], [], []

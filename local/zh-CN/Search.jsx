@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import MagnifyingGlassIcon from '@heroicons/react/24/outline/MagnifyingGlassIcon';
 import XMarkIcon from '@heroicons/react/24/outline/XMarkIcon';
 import { SIDEBAR } from '../../config';
-import index from 'virtual:codingmusic-search';
+import index from 'virtual:strubling-search';
 
 const pages = Object.entries(SIDEBAR.en).flatMap(([group, links]) =>
   links.map(({ text, link }) => ({ title: text, text: '', group, href: '/' + link + '/' })),
