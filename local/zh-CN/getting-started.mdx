@@ -1,0 +1,57 @@
+---
+title: 认识 Strudel
+lang: zh-CN
+layout: ../../layouts/MainLayout.astro
+---
+
+import { MiniRepl } from '../../docs/MiniRepl';
+import { examples } from '../../examples.mjs';
+
+# 用代码做音乐
+
+<div className="w-32 animate-pulse md:float-right ml-8">![Strudel 标志](/icons/strudel_icon.png)</div>
+
+欢迎来到 Strudel 互动教程。即使你从没用过 JavaScript 或 TidalCycles，也可以从这里开始写音乐。
+
+[Strudel](/) 是一个在浏览器里运行的[现场编程](https://codeberg.org/toplap/awesome-livecoding/)环境。它实现了 [TidalCycles](https://tidalcycles.org) 的模式语言，让你在音乐播放的同时修改节奏、音符和音色。
+
+## Strudel 是什么？
+
+2022 年，[Alex McLean](https://slab.org) 和 [Felix Roos](https://froos.cc/) 发起了 [Strudel](https://strudel.cc/) 项目，用 [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) 实现 TidalCycles。它很快发展成由社区共同维护的自由开源项目。[贡献者和维护者](https://codeberg.org/uzu/strudel/activity/contributors)包括 [Jade Rowland](https://www.instagram.com/_switch_angel/) 和 [Aria](https://www.instagram.com/gglossingg/) 等人。
+
+TidalCycles 简称 Tidal。它是一门用算法描述[模式](https://algorithmicpattern.org)的语言。人们常用它[创作音乐](https://tidalcycles.org/docs/showcase)，也有人用它设计[编织图案](https://www.youtube.com/watch?v=TfEmEsusXjU)。
+
+最早的 Tidal 是用函数式编程语言 [Haskell](https://www.haskell.org/) 编写的库。它需要连接声音引擎才能发声，默认使用 [SuperCollider](https://supercollider.github.io/) 的 [SuperDirt](https://codeberg.org/musikinformatik/SuperDirt) 插件。初次安装时，有不少细节需要配置。Strudel 自带声音引擎，打开浏览器就可以试听和创作。
+
+## 能用它做什么？
+
+- **现场演奏** 在播放过程中修改代码，马上听到变化。
+- **算法作曲** 用 Tidal 的模式变换方法组合和发展音乐片段。
+- **教学** 边听边动手，同时学习音乐和编程。
+- **连接设备** 通过 MIDI 或 OSC 把 Strudel 当作音序器，接入已有的音乐设备或软件。
+
+## 试试互动编辑器
+
+平时创作可以打开[主编辑器](/)（[什么是 REPL？](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop)）。教程中的小编辑器称为 MiniREPL，里面的代码都可以直接播放和修改。
+
+点击下方的播放图标，听听底鼓和军鼓怎样交替出现。
+
+<MiniRepl client:idle tune={`s("bd sd")`} punchcard />
+
+把代码改成 `s("bd sd cp hh")`，再点击旁边的更新图标。现在每轮多了拍手声和闭镲声。你已经完成了第一次现场编程。
+
+## 试听更多示例
+
+用右上角的前后切换按钮选择示例，听听不同的写法会产生什么声音。
+
+<MiniRepl client:idle tunes={examples} />
+
+到[作品展示](/intro/showcase/)看看其他人怎样用 Strudel 演奏。
+
+## 参与项目
+
+点击「查看上游原文」可以打开这页的官方源文件。你也可以前往 [Codeberg 项目主页](https://codeberg.org/uzu/strudel/)了解贡献方式。
+
+## 开始练习
+
+接下来，我们将[从鼓声开始](/workshop/first-sounds)，用几种音色写出自己的节奏。

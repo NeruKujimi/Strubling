@@ -1,0 +1,26 @@
+.code .cm-tooltip-autocomplete > ul > li:has(:is(.cm-completionIcon-function, .cm-completionIcon-variable)) {
+  display: flex;
+  align-items: center;
+  padding: 2px 8px 2px 3px;
+}
+.code .cm-tooltip-autocomplete :is(.cm-completionIcon-function, .cm-completionIcon-variable) {
+  flex-shrink: 0;
+}
+.code .cm-tooltip-autocomplete :is(.cm-completionIcon-function, .cm-completionIcon-variable) ~ span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.code .cm-tooltip-autocomplete :is(.cm-completionIcon-function, .cm-completionIcon-variable) ~ .cm-completionLabel {
+  flex-shrink: 0;
+  max-width: 75%;
+  margin-right: 0.75em;
+}
+.code .cm-tooltip-autocomplete :is(.cm-completionIcon-function, .cm-completionIcon-variable) ~ .cm-completionDetail {
+  font: 12px/1.4 var(--sans);
+  margin-left: auto;
+  color: var(--muted);
+}
+.code .cm-tooltip-autocomplete li[aria-selected='true'] .cm-completionDetail {
+  color: inherit;
+}

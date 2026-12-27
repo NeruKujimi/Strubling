@@ -1,0 +1,167 @@
+html:lang(zh-CN) #article .main-section {
+  container-type: inline-size;
+}
+
+html:lang(zh-CN) #article .workshop-keyboard {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.zh-search-trigger,
+.zh-query {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.75rem;
+}
+
+.zh-search-trigger {
+  width: 100%;
+  height: 2.5rem;
+  border-radius: 0.4rem;
+  background: var(--lineBackground);
+  font-size: 0.875rem;
+}
+
+.zh-search-trigger span {
+  opacity: 0.78;
+}
+
+.zh-search-trigger kbd {
+  margin-left: auto;
+  padding: 0 0.35rem;
+  border: 1px solid var(--foreground);
+  border-radius: 0.2rem;
+}
+
+@media (max-width: 42rem) {
+  .zh-search-trigger {
+    justify-content: flex-end;
+    background: transparent;
+  }
+  .zh-search-trigger :is(span, kbd) {
+    display: none;
+  }
+}
+
+.zh-search {
+  position: fixed;
+  width: min(38rem, 94vw);
+  margin: 10dvh auto auto;
+  padding: 0;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid #8888;
+  border-radius: 0.5rem;
+  font-family: system-ui, 'Microsoft YaHei UI', sans-serif;
+}
+
+.zh-search::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.zh-query {
+  min-height: 3.5rem;
+  border-bottom: 1px solid #8885;
+}
+
+.zh-query input[type='text'] {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: inherit;
+  padding-inline: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.zh-query input::placeholder {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.zh-query button {
+  padding: 0.5rem;
+}
+
+#zh-results {
+  overflow: auto;
+  max-height: min(62dvh, 32rem);
+  overscroll-behavior: contain;
+}
+
+#zh-results a {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.75rem;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid transparent;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+#zh-results a:hover,
+#zh-results a[aria-selected='true'] {
+  background: var(--lineHighlight);
+  border-left-color: #3b82f6;
+}
+
+#zh-results small {
+  opacity: 0.75;
+  max-width: 9rem;
+  text-align: right;
+}
+
+#zh-results span {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  opacity: 0.85;
+}
+
+.zh-search p {
+  padding: 1rem;
+}
+
+/* Keep the sample below its labels in narrow articles, including on tablets with a sidebar. */
+@container (max-width: 38rem) {
+  html:lang(zh-CN) #article .prose table:has(astro-island[component-export='MiniRepl']) {
+    display: block;
+
+    & thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    & tbody {
+      display: block;
+    }
+
+    & tr {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      padding: 0.75rem 0;
+    }
+
+    & td {
+      min-width: 0;
+      padding: 0;
+    }
+
+    & td:first-child {
+      font-weight: 600;
+    }
+
+    & td:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+}

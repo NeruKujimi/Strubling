@@ -1,0 +1,6 @@
+/cache/
+/logs/
+/checks/
+/dist/
+/*.sock
+/__pycache__/

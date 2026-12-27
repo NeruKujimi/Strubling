@@ -1,0 +1,47 @@
+.code .cm-tooltip-autocomplete ul li:has(.cm-sound-preview) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 3px;
+}
+.code .cm-tooltip-autocomplete .cm-completionIcon-sound {
+  display: none;
+}
+.code .cm-sound-preview {
+  width: 26px;
+  height: 26px;
+  color: var(--mint);
+}
+.code .cm-sound-preview::before {
+  content: '';
+  border-left: 9px solid currentColor;
+  border-block: 6px solid transparent;
+}
+.code .cm-sound-preview[aria-pressed='true']::before {
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  border: none;
+  border-radius: 2px;
+}
+.code .cm-sound-preview ~ span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.code .cm-sound-preview ~ .cm-completionLabel {
+  min-width: 0;
+}
+.code .cm-sound-preview ~ .cm-completionDetail {
+  margin-left: auto;
+  max-width: 42%;
+  flex-shrink: 0;
+  font: 12px var(--sans);
+  color: var(--muted);
+}
+@media (pointer: coarse) {
+  .code .cm-sound-preview {
+    width: 34px;
+    height: 34px;
+  }
+}

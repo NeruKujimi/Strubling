@@ -1,0 +1,34 @@
+/* Use system CJK fonts for explanatory text, keeping the live editor and code samples untouched. */
+html:lang(zh-CN) {
+  --zh-ui: system-ui, 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+}
+
+html:lang(zh-CN) nav :is(button, label, input, select, .prose, .prose p, #reference-container section),
+html:lang(zh-CN) #header a,
+html:lang(zh-CN) .autocomplete-info-function-description,
+html:lang(zh-CN) .autocomplete-info-param-desc {
+  font-family: var(--zh-ui);
+}
+
+html:lang(zh-CN) nav .prose :is(li, p) {
+  line-height: 1.8;
+}
+
+html:lang(zh-CN) nav input::placeholder {
+  color: var(--foreground);
+  opacity: 0.65;
+}
+
+html:lang(zh-CN) #reference-container .prose h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html:lang(zh-CN) #reference-container .prose section > div:first-child {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+html:lang(zh-CN) #reference-container .prose section > div:first-child > span {
+  margin-left: 0;
+}

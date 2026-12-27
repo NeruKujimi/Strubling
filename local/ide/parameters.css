@@ -1,0 +1,29 @@
+.code .cm-tooltip.cm-parameter-help {
+  pointer-events: none;
+  max-width: min(380px, 82vw);
+  padding: 7px 11px;
+  color: var(--text);
+  border-radius: 5px;
+  font: 13px/1.55 var(--sans);
+  overflow-wrap: anywhere;
+}
+.code .cm-parameter-help code {
+  display: block;
+  font-family: var(--mono);
+}
+.code .cm-parameter-help strong {
+  color: var(--mint);
+}
+.code .cm-parameter-help small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.code .cm-editor:not(.cm-focused) .cm-parameter-help {
+  display: none;
+}
+.code .cm-drag-number,
+.code .cm-drag-number .cm-content,
+.code .cm-drag-number .cm-content * {
+  cursor: ew-resize !important;
+}

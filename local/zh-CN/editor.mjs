@@ -1,0 +1,190 @@
+// Only translate the displayed strings. Keys, persisted options and music code stay in English.
+const tabs = {
+  welcome: '欢迎',
+  patterns: '作品',
+  sounds: '音色',
+  reference: '参考',
+  export: '导出',
+  console: '日志',
+  settings: '设置',
+  files: '文件',
+};
+
+function labels(items) {
+  return Object.fromEntries(Object.entries(items).map(([from, to]) => ['label="' + from + '"', 'label="' + to + '"']));
+}
+
+export const panels = {
+  'Panel.jsx': {
+    "started ? 'stop' : 'play'": "started ? '停止' : '播放'",
+    'title="update"': 'title="更新"',
+    '>update</span>': '>更新</span>',
+    'title="share"': 'title="分享"',
+    '>share</span>': '>分享</span>',
+    'title="learn"': 'title="教程"',
+    '>learn</span>': '>教程</span>',
+    'title="menu"': 'title="菜单"',
+    'aria-label="Close Menu"': 'aria-label="关闭菜单"',
+    'aria-label="Menu Panel"': 'aria-label="功能面板"',
+    'label={key}': 'label={' + JSON.stringify(tabs) + '[key] ?? key}',
+    'h-10 px-2 text-sm border-t-2': 'h-10 px-2 text-sm whitespace-nowrap shrink-0 border-t-2',
+  },
+  'PatternsTab.jsx': {
+    "'unnamed'": "'未命名'",
+    "'Anonymous'": "'佚名'",
+    "'anonymous'": "'佚名'",
+    '${title} by ${author.slice(0, 100)}': '${title} · ${author.slice(0, 100)}',
+    'placeholder="Search..."': 'placeholder="搜索标题、作者或标签"',
+    ...labels({
+      new: '新建',
+      duplicate: '创建副本',
+      delete: '删除',
+      import: '导入',
+      export: '导出 JSON',
+      'delete-all': '全部删除',
+    }),
+    '>Page</label>': '>页码</label>',
+  },
+  'SettingsTab.jsx': {
+    "'select an option'": "'请选择'",
+    ...labels({
+      'Audio Output Device': '音频输出设备',
+      'Audio Engine Target': '音频引擎',
+      'Maximum Polyphony': '最大复音数',
+      'Multi Channel Orbits': '为各条效果总线（orbit）启用多声道输出',
+      Theme: '主题',
+      'Font Family': '字体',
+      'Font Size': '字号',
+      Keybindings: '快捷键方案',
+      'Panel Position': '面板位置',
+      'More Settings': '更多设置',
+      'Enable bracket matching': '高亮配对括号',
+      'Auto close brackets': '自动补全括号',
+      'Display line numbers': '显示行号',
+      'Highlight active line': '高亮当前行',
+      'Highlight events in code': '在代码中高亮正在播放的事件',
+      'Enable auto-completion': '自动补全代码',
+      'Enable tooltips on Ctrl and hover': '按住 Ctrl 并悬停时显示函数提示',
+      'Enable line wrapping': '自动换行',
+      'Enable Tab indentation': '用 Tab 键缩进',
+      'Enable Multi-Cursor (Cmd/Ctrl+Click)': '启用多光标（按住 Cmd 或 Ctrl 并单击）',
+      'Enable flashing on evaluation': '运行代码时闪烁提示',
+      'Sync across Browser Tabs / Windows': '在浏览器标签页和窗口之间同步',
+      'Hide action buttons': '隐藏操作按钮',
+      'Disable CSS Animations': '停用 CSS 动画',
+      'Auto-start pattern on pattern change': '切换作品时自动播放',
+      'Zen Mode': '专注模式',
+      'Reset Settings': '重置设置',
+      'share with patterns': '分享作品时附上初始化脚本',
+    }),
+    "bottom: 'Bottom', right: 'Right'": "bottom: '底部', right: '右侧'",
+    'Try clicking the logo in the top left!': '点击左上角的标志即可切换。',
+    "confirmDialog('Sure?')": "confirmDialog('确定恢复默认设置吗？已保存的作品会保留。')",
+    'restore default settings': '恢复默认设置',
+    "settings: 'settings'": "settings: '常规'",
+    "prebake: 'prebake'": "prebake: '初始化脚本'",
+    '>export</ActionButton>': '>导出</ActionButton>',
+    '>save</ActionButton>': '>保存</ActionButton>',
+  },
+  'AudioEngineTargetSelector.jsx': {
+    "⚠ All events routed to OSC, audio is silenced! See{' '}": '所有事件将发送到 OSC，浏览器不再发声。请参阅',
+    'https://strudel.cc/learn/input-output/': '/learn/input-output/',
+    Docs: '输入与输出文档',
+  },
+  'ImportPrebakeScriptButton.jsx': {
+    'failed to import prebake script': '初始化脚本导入失败',
+    'Warning: This will overwrite the current prebake.\\nContinue?': '导入将覆盖当前的初始化脚本。确定继续吗？',
+    '>import</span>': '>导入</span>',
+  },
+  'ExportTab.jsx': {
+    ...labels({
+      'File name': '文件名',
+      'Start cycle': '起始周期',
+      'End cycle': '结束周期（不含）',
+      'Sample rate': '采样率（Hz）',
+      'Maximum polyphony': '最大复音数',
+      'Add separate channels in the wav for each orbit/channel (up to 32 channels)':
+        '为每条效果总线（orbit）分别导出 WAV 声道，最多 32 个声道',
+    }),
+    'Leave empty to use current date': '留空时使用当天日期',
+    "'Exporting...' : 'Export to WAV'": "'正在导出…' : '导出 WAV 音频'",
+    'className="grid gap-2 w-full"': 'className="grid gap-2 w-full min-w-0"',
+    "className={cx(exporting && 'opacity-50 border-opacity-50')}":
+      "className={cx('w-full', exporting && 'opacity-50 border-opacity-50')}",
+  },
+  'ImportSoundsButton.jsx': {
+    "'importing...' : 'import sounds folder'": "'正在导入…' : '导入采样文件夹'",
+  },
+  'SoundsTab.jsx': {
+    'placeholder="Search..."': 'placeholder="搜索音色名称"',
+    "samples: 'samples'": "samples: '采样'",
+    "drums: 'drum-machines'": "drums: '鼓机'",
+    "synths: 'Synths'": "synths: '合成器'",
+    "wavetables: 'Wavetables'": "wavetables: '波表'",
+    "user: 'User'": "user: '我的音色'",
+    "importSounds: 'import-sounds'": "importSounds: '导入采样'",
+    ...labels({ 'delete-all': '全部删除' }),
+    'Delete all imported user samples?': '确定删除已导入的全部个人采样吗？',
+    "To import sounds into strudel, they must be contained{' '}": '先把要导入的音频文件放在',
+    'within a folder or subfolder': '同一个文件夹或它的子文件夹',
+    ". The best way to do this is to upload a “samples” folder containing subfolders of individual sounds or\n              soundbanks (see diagram below).{' '}":
+      '中。建议像下图这样，在 samples 里为每种音色或每套音色库建一个子文件夹。导入时选中整个 samples 文件夹。',
+    '<-- import this folder': '← 选择这个文件夹',
+    'The name of a subfolder corresponds to the sound name under the “user” tab. Multiple samples within a\n              subfolder are all labelled with the same name, but can be accessed using “.n( )” - remember sounds are\n              zero-indexed and in alphabetical order!':
+      '「我的音色」会用子文件夹名作为音色名。同一文件夹里的采样按文件名排序，编号从 0 开始。用 <code>.n(0)</code> 选第一个采样，用 <code>.n(1)</code> 选第二个。',
+    "For more information, and other ways to use your own sounds in strudel,{' '}":
+      '想了解导入个人音色的其他方法，可以查看',
+    'check out the docs': '采样文档',
+    '\n              !\n': '。\n',
+    'Preview Sounds': '试听采样',
+    'Paste the line above into the main editor to hear the uploaded folder. Remember to use the name of your\n              sample as it appears under the "user" tab.':
+      '将上面的代码粘贴到主编辑器，把 <code>sample-name</code> 换成「我的音色」中显示的名称，再运行试听。',
+    'No sounds loaded': '尚未载入音色',
+    'No sounds found': '没有找到匹配的音色',
+  },
+};
+
+export const messages = {
+  'settings.mjs': {
+    '// Prebake script': '// 初始化脚本',
+    '// This is code that is loaded before your pattern is run.': '// 作品运行前会先加载这段代码。',
+    '// You can use it to define custom functions to use in any pattern.': '// 在这里定义的函数可以在所有作品里使用。',
+    '// This is an initial example script. You can edit it to add': '// 下方的 ratchet 是一个示例。',
+    '// your own funtions.': '// 你可以修改它，也可以添加自己的函数。',
+    '// To use a script shared by some other user you can use': '// 要使用他人分享的脚本，请点击「导入」，',
+    '// the import-button or paste the script in this editor.': '// 或粘贴到这里，确认内容后点击「保存」。',
+  },
+  'repl/components/UserFacingErrorMessage.jsx': {
+    "Error: {error.message || 'Unknown Error :-/'}": "出错了，{error.message || '未知错误'}",
+  },
+  'repl/useReplContext.jsx': {
+    'I have loaded the code from the URL.': '已从链接载入代码。',
+    'Your last session has been loaded!': '已恢复上次的代码。',
+    'Default code has been loaded': '已载入默认示例。',
+    'Welcome to Strudel! ${msg} Press play or hit ctrl+enter to run it!':
+      '欢迎使用 Strudel！${msg}点击「播放」或按 Ctrl + Enter 开始。',
+    'loading random tune': '正在随机载入作品',
+  },
+  'repl/util.mjs': {
+    'Changing this setting requires the window to reload itself. OK?': '更改这项设置需要重新加载页面。确定继续吗？',
+    'Link copied to clipboard!': '作品链接已复制到剪贴板。',
+  },
+  'user_pattern_utils.mjs': {
+    'This will delete all your patterns. Are you really sure?': '将删除所有作品。确定继续吗？',
+    'import done!': '作品导入完成。',
+  },
+  'repl/prebakeCodeMirror.mjs': { '[prebake] prebake saved': '[prebake] 初始化脚本已保存。' },
+  'repl/idbutils.mjs': {
+    'All data cleared.': '已清空所有数据。',
+    'User Samples failed to load ': '个人采样载入失败。',
+    'imported sounds registered!': '已注册导入的音色。',
+    'Something went wrong while registering saved samples from the index db': '注册本地数据库中的采样时出错。',
+    'IndexedDB is not supported.': '当前浏览器不支持 IndexedDB。',
+    'Something went wrong while trying to open the the client DB': '打开本地数据库时出错。',
+    'Something went wrong while processing uploaded files': '处理导入的文件时出错。',
+    'procesing user samples...': '正在处理个人采样…',
+    'user samples processed... opening db': '采样处理完成，正在打开本地数据库…',
+    'index db opened... writing files to db': '本地数据库已打开，正在写入文件…',
+    'user samples written successfully': '个人采样已保存。',
+  },
+};
