@@ -547,6 +547,9 @@ def quick_help():
     expect(dialog).to_be_visible()
     for label in ['等待更新', 'Ctrl+S', '音量', 'Alt+P', '._pianoroll()', '钢琴和弦']:
         expect(dialog).to_contain_text(label)
+    project = dialog.get_by_role('link', name='github.com/NeruKujimi/Strubling')
+    expect(project).to_have_attribute('href', 'https://github.com/NeruKujimi/Strubling')
+    expect(project).to_have_attribute('target', '_blank')
     screenshot('help')
     page.keyboard.press('F1')
     expect(dialog).to_have_count(0)

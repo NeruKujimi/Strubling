@@ -1081,6 +1081,14 @@ main {
 .help-content code {
   color: var(--mint);
 }
+.help-content .project-link {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  color: var(--mint);
+  overflow-wrap: anywhere;
+  text-underline-offset: 3px;
+}
 .help-exercise {
   display: grid;
   grid-template-columns: auto 4em 1fr;

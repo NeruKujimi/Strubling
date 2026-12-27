@@ -51,6 +51,13 @@ export function QuickHelp({ insertVoice, close }) {
           <code>{code}</code>
         </button>
       ))}
+      <h3>项目源码</h3>
+      <p>
+        Strubling 是基于 Strudel 的独立扩展，采用 AGPL-3.0-or-later 许可。
+        <a className="project-link" href="https://github.com/NeruKujimi/Strubling" target="_blank" rel="noopener noreferrer">
+          github.com/NeruKujimi/Strubling
+        </a>
+      </p>
     </div>
   );
 }

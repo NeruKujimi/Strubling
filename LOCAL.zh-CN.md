@@ -1,6 +1,6 @@
 # Strubling 本地使用与改造指南
 
-Strubling 的本机目录仍为 `G:\CodingMusic`。改名后沿用原来的浏览器存储，使用相同的浏览器、主机名和端口即可访问已有作品和采样。这里保留了 Strudel 的完整上游源码和 Git 历史。本机的启动、默认设置、采样映射与测试集中在 [local](local/) 目录。
+首次安装请先读 [README](README.md#本地启动)。下文中的「项目根目录」指已合并 Strubling 扩展与对应 Strudel 源码的工作目录。切换版本时沿用相同的浏览器、主机名和端口，可以继续访问原有作品和采样。
 
 ## 选择入口
 
@@ -9,13 +9,13 @@ Strubling 的本机目录仍为 `G:\CodingMusic`。改名后沿用原来的浏�
 | [Strubling IDE](http://127.0.0.1:4322/) | [start-ide.cmd](start-ide.cmd) | 在多文件工作区编写、运行和调试 Strudel 代码 |
 | [原版中文站](http://127.0.0.1:4321/) | [start.cmd](start.cmd) | 阅读互动教程、试听音色、管理原版作品集和导出 WAV |
 
-双击相应脚本，等浏览器打开后保留命令行窗口。两个服务可以同时运行，再次双击会沿用已经运行的服务。双击 [stop.cmd](stop.cmd) 可以关闭本目录启动的 IDE、原版中文站和静态预览服务。关闭标签页只会关闭页面。服务仅监听本机回环地址。
+Windows 用户完成安装后，双击相应脚本，等浏览器打开后保留命令行窗口。两个服务可以同时运行，再次双击会沿用已经运行的服务。双击 [stop.cmd](stop.cmd) 可以关闭本目录启动的 IDE、原版中文站和静态预览服务。关闭标签页只会关闭页面。服务仅监听本机回环地址。
 
 ## 在 IDE 中写代码
 
 1. 打开 `main.strudel`，点 **运行**。修改后点 **更新**，按 **停止** 结束播放。编辑器直接使用 Strudel 的语法和运行引擎，支持 `$:`、`stack()`、`setcpm()` 和迷你记谱法。函数名沿用原有拼写，自己导入的采样可使用中文名。
 2. 左侧 **资源管理器** 可以新建、打开或管理文件。编辑内置示例时会在 **我的作品** 中生成副本。切换文件会停止当前运行，关闭标签页会保留作品。左下角的 **大纲** 根据独立成行的 `//` 注释生成，点击可跳到对应行。
-3. 在 **函数参考** 里搜索中文、函数名或别名。输入函数名时可以看补全提示，按住 Ctrl 将鼠标移到函数名上可以查看说明。**控制台** 会显示执行结果，点击错误中的行号可定位到代码。调用 `.pianoroll()` 等绘图函数时可以在 **可视化** 标签查看输出。
+3. 在 **函数参考** 里搜索中文、函数名或别名。输入函数名时可以看补全提示，按住 Ctrl 将鼠标移到函数名上可以查看说明。**控制台** 会显示执行结果，点击错误中的行号可定位到代码。打开 **可视化** 后点击 **运行并预览**，即可查看卷帘图。播放期间可切换到波形或频谱。用 `.pianoroll()` 单独绘图，用 `._pianoroll()` 在代码下方显示。
 4. IDE 会自动将作品、打开的标签页和设置写入当前浏览器的 `codingmusic.ide.v1`。看到 **已保存到本地** 表示浏览器已保存数据。用 **下载代码** 将当前文件备份为 `.strudel`，用资源管理器的 **打开本地文件** 导入 `.strudel`、`.txt`、`.js` 或 `.mjs`。同名文件会自动编号，导入后由你决定何时运行。
 
 | 快捷键 | 操作 |
@@ -27,6 +27,8 @@ Strubling 的本机目录仍为 `G:\CodingMusic`。改名后沿用原来的浏�
 | `Ctrl + /` | 切换行注释 |
 | `Ctrl + B` | 打开或收起资源管理器 |
 | Ctrl + 反引号 | 切换底部面板 |
+| `F1` | 打开或关闭快捷帮助，查看 GitHub 项目地址 |
+| `Alt + P` | 在音色补全列表中试听或停止 |
 | `F8` | 切换专注模式 |
 
 **两个入口的作品独立保存。** 可以直接复制 Strudel 源码在两边使用。原版的作品集 JSON 由原版导入，IDE 下载的 `.strudel` 是单个文件的纯文本源码。
@@ -114,20 +116,20 @@ node local/run.mjs dev --open
 | 本地文档搜索和索引 | [Search.jsx](local/zh-CN/Search.jsx)、[search-index.mjs](local/zh-CN/search-index.mjs) |
 | 教程正文和表格 | [教程首页](local/zh-CN/getting-started.mdx)、[各章词典](local/zh-CN/workshop/)、[表格词条](local/zh-CN/workshop.mjs) |
 | 文档导航、样式和翻译接入 | [docs.mjs](local/zh-CN/docs.mjs)、[docs.css](local/zh-CN/docs.css)、[panel.css](local/zh-CN/panel.css)、[plugin.mjs](local/zh-CN/plugin.mjs) |
-| 页面、工具栏和编辑区域 | [index.astro](website/src/pages/index.astro)、[Repl.jsx](website/src/repl/Repl.jsx)、[ReplEditor.jsx](website/src/repl/components/ReplEditor.jsx) |
-| 侧栏与各个标签页 | [Panel.jsx](website/src/repl/components/panel/Panel.jsx) 和同目录里的各个 Tab 组件 |
-| 编辑器设置、快捷键和语法高亮 | [settings.mjs](website/src/settings.mjs)、[packages/codemirror](packages/codemirror/) |
-| 运行、停止、保存与导出 | [useReplContext.jsx](website/src/repl/useReplContext.jsx)、[user_pattern_utils.mjs](website/src/user_pattern_utils.mjs) |
-| 注册音色与映射本地文件 | [prebake.mjs](website/src/repl/prebake.mjs)、[local/sounds.mjs](local/sounds.mjs)、[local/astro.config.mjs](local/astro.config.mjs) |
-| 模式运算、调度与声音合成 | [packages/core](packages/core/)、[packages/webaudio](packages/webaudio/)、[packages/superdough](packages/superdough/) |
+| 页面、工具栏和编辑区域 | `website/src/pages/index.astro`、`website/src/repl/Repl.jsx`、`website/src/repl/components/ReplEditor.jsx` |
+| 侧栏与各个标签页 | `website/src/repl/components/panel/Panel.jsx` 和同目录里的各个 Tab 组件 |
+| 编辑器设置、快捷键和语法高亮 | `website/src/settings.mjs`、`packages/codemirror/` |
+| 运行、停止、保存与导出 | `website/src/repl/useReplContext.jsx`、`website/src/user_pattern_utils.mjs` |
+| 注册音色与映射本地文件 | `website/src/repl/prebake.mjs`、[local/sounds.mjs](local/sounds.mjs)、[local/astro.config.mjs](local/astro.config.mjs) |
+| 模式运算、调度与声音合成 | `packages/core/`、`packages/webaudio/`、`packages/superdough/` |
 
 开发模式下保存组件或样式通常会热更新。改了配置、采样映射、文档注释或工作区依赖后，建议重新启动。若要保留上游文件原样，可在 `local/` 增加自己的模块，再通过本地 Astro 配置接入。配置中的 Vite 插件在编译时注入默认值、采样映射和 [教程函数说明](local/manual.mjs)。直接运行上游的 `pnpm dev` 会跳过这些本地配置。
 
 ## 采样与离线使用
 
-本机已缓存 281 个文件，共约 32 MiB，包括 TR-808、TR-909、Uzu 鼓组中的单个音色、Uzu 波表和钢琴。内置合成器直接在浏览器中运行。其他鼓机、`brk` 循环、VCSL、远程采样和在线服务仍可能需要联网。**音色** 面板和教程示例会用到部分未缓存的音色。
+运行 `node local/prepare-sounds.mjs` 后，基础缓存包含 281 个文件，共约 32 MiB，包括 TR-808、TR-909、Uzu 鼓组中的单个音色、Uzu 波表和钢琴。内置合成器直接在浏览器中运行。其他鼓机、`brk` 循环、VCSL、远程采样和在线服务仍可能需要联网。**音色** 面板和教程示例会用到部分未缓存的音色。
 
-采样在 [website/public/local-audio](website/public/local-audio/) 下，路径与上游音色索引一致。映射在开发服务启动或构建时生成。这个目录里的音频、依赖和构建结果均未纳入 Git。换机器时可以复制缓存，或在项目根目录运行以下命令。
+采样在 `website/public/local-audio/` 下，路径与上游音色索引一致。映射在开发服务启动或构建时生成。仓库不分发缓存音频、依赖和构建结果。换机器时可以复制缓存，或在项目根目录运行以下命令。
 
 ```powershell
 # 只检查清单与文件头，不联网
@@ -141,7 +143,7 @@ node local/prepare-sounds.mjs
 
 ## 开发、构建与测试
 
-以下命令都从项目根目录执行。当前环境已装好依赖，使用 Node.js 24.15.0 和 pnpm 10.15.0。重装依赖时用 `pnpm.cmd install --frozen-lockfile`。原版启动开发服务和构建时会生成 `doc.json`，IDE 在缺少该文件时自动生成。
+以下命令都从项目根目录执行。验证环境使用 Node.js 24.15.0 和 pnpm 10.15.0。重装依赖时用 `pnpm.cmd install --frozen-lockfile`。原版启动开发服务和构建时会生成 `doc.json`，IDE 在缺少该文件时自动生成。
 
 ```powershell
 # 构建并启动 IDE，等同于双击 start-ide.cmd
@@ -196,10 +198,8 @@ IDE 测试检查真实的音频输出、采样、绘图、错误定位、文件�
 
 ## 上游版本与署名
 
-上游远端为 `upstream`，本地改造分支为 `local/custom`，初始版本为 `23e2663873b34a554453d562d0e5c685e52e040f`。`main` 保留原始版本。本地新增文件尚未提交，备份时请一并保存 `local/`、`start-ide.cmd`、`start.cmd`、`stop.cmd`、本指南和采样目录中的 `.gitignore`。只复制 Git 历史不会带走这些文件。
+Strubling 是基于 [Strudel](https://strudel.cc/) 的独立中文扩展。本版以 [Strudel 官方仓库](https://codeberg.org/uzu/strudel) 的 `23e2663873b34a554453d562d0e5c685e52e040f` 为基准，扩展源码采用 [AGPL-3.0-or-later](LICENSE)。2026 年 12 月 27 日更新了使用说明和编辑器中的项目入口。
 
-将来同步时，先备份本地改动，再运行 `git fetch upstream` 和 `git log --oneline HEAD..upstream/main` 查看更新。决定合入哪些改动后，重点检查 [本地编译配置](local/astro.config.mjs) 匹配的上游源码、重新安装锁定依赖、构建并运行测试。
+更换上游版本前，请先备份作品和导入的采样。中文翻译和采样映射会匹配指定版本的源码，换版后需要重新安装依赖、构建并运行测试。涉及上游参与方式时，请阅读上游仓库中的 `AGENTS.md` 和 `POLICY.md`。
 
-源码沿用 [AGPL-3.0-or-later](LICENSE)。本地扩展仅用于个人改造，未提交或推送到上游。上游的 [AGENTS.md](AGENTS.md) 和 [POLICY.md](POLICY.md) 说明了贡献与命名要求。音频素材另有各自的授权和署名，公开发布或提供网络访问前请分别核对。
-
-钢琴素材来自 Alexander Holm 的 [Salamander Grand Piano V3](https://archive.org/details/SalamanderGrandPianoV3)，署名协议为 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。鼓机采样来自 [tidal-drum-machines](https://github.com/ritchse/tidal-drum-machines)，其他本地素材使用上游的 [Uzu 鼓组索引](website/public/uzu-drumkit.json) 和 [Uzu 波表索引](website/public/uzu-wavetables.json)。本地缓存保留上游提供的音频文件。
+钢琴素材来自 Alexander Holm 的 [Salamander Grand Piano V3](https://archive.org/details/SalamanderGrandPianoV3)，署名协议为 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。鼓机采样来自 [tidal-drum-machines](https://github.com/ritchse/tidal-drum-machines)，Uzu 鼓组和波表分别按上游的 `website/public/uzu-drumkit.json` 和 `website/public/uzu-wavetables.json` 索引载入。本地缓存保留上游提供的音频文件。
